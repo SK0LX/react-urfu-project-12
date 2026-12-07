@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: hexlet-chat-sk0lx
+    runtime: node
+    plan: free
+    buildCommand: npm ci --include=dev && make build
+    startCommand: make start
+    healthCheckPath: /
+    envVars:
+      - key: VITE_SENTRY_DSN
+        sync: false
+      - key: VITE_SENTRY_ENVIRONMENT
+        value: production
