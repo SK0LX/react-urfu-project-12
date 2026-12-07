@@ -153,4 +153,14 @@ describe('authorized chat API', () => {
     expect(JSON.parse(fetchMock.mock.calls[0][1].body)).toEqual({ name: '****-***' })
   })
 
+  it.each(['renameChannel', 'removeChannel'])('%s encodes channel IDs as one URL segment', async (method) => {
+    const id = 'room/a ?#'
+    const channel = { id, name: 'updated', removable: true }
+    fetchMock.mockResolvedValue(Response.json(method === 'removeChannel' ? { id } : channel))
+    await chatApi[method]({ token: 'token', channelId: id, name: channel.name, channel })
+    expect(fetchMock).toHaveBeenCalledExactlyOnceWith('/api/v1/channels/room%2Fa%20%3F%23', expect.objectContaining({
+      method: method === 'removeChannel' ? 'DELETE' : 'PATCH',
+    }))
+  })
+
 })

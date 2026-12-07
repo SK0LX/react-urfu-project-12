@@ -1,4 +1,5 @@
 import { requestJson } from './http-client.js'
+import apiRoutes from './routes.js'
 
 /**
  * @param {string} path
@@ -24,8 +25,8 @@ async function requestSession(path, { username, password }) {
 }
 
 const authApi = {
-  login: (credentials) => requestSession('/login', credentials),
-  signup: (credentials) => requestSession('/signup', credentials),
+  login: (credentials) => requestSession(apiRoutes.login(), credentials),
+  signup: (credentials) => requestSession(apiRoutes.signup(), credentials),
 }
 
 export default authApi

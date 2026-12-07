@@ -1,5 +1,7 @@
 # Чат (Slack)
 
+[![CI](https://github.com/SK0LX/react-urfu-project-12/actions/workflows/ci.yml/badge.svg)](https://github.com/SK0LX/react-urfu-project-12/actions/workflows/ci.yml)
+
 [![hexlet-check](https://github.com/SK0LX/react-urfu-project-12/actions/workflows/hexlet-check.yml/badge.svg)](https://github.com/SK0LX/react-urfu-project-12/actions)
 
 Напишите real-time приложение на React, используя AJAX, REST, websockets, React (с хуками) + Zustand + TanStack Query + @mantine/form
@@ -133,6 +135,14 @@ http://localhost:5001. Сервер использует переменную о
 - `src/features/auth/model/signup-validation.js` — правила полей.
 - `src/shared/lib/auth/session.js` — начало и завершение сессии.
 - `src/shared/ui/app-layout.jsx` и `app-header.jsx` — общая разметка и навигация.
+
+### Маршруты API
+
+Все URL API строятся функциями в `src/shared/api/routes.js`:
+`apiRoutes.login()`, `signup()`, `channels()`, `messages()`, `channel(id)`.
+Динамический идентификатор кодируется через `encodeURIComponent`.
+HTTP-клиент получает готовый URL и отвечает за Fetch, заголовки и разбор ответа.
+Компоненты вызывают методы `authApi` и `chatApi`.
 
 ### Загрузка чата
 
@@ -316,6 +326,18 @@ npm test -- --sequence.shuffle --sequence.seed=2723531
 Если workflow сообщает `Tests will run during review step`, функциональные
 проверки ещё не были выполнены: зелёный статус такого запуска не подтверждает
 прохождение сценариев. Артефакты браузерных ошибок сохраняются в `tmp/artifacts`.
+
+### GitHub Actions
+
+Отдельный workflow `CI` запускается на push и pull request: устанавливает
+зависимости, проверяет ESLint, выполняет основной набор тестов в перемешанном
+порядке, собирает фронтенд и запускает браузерные тесты в Chromium.
+При сбое артефакты из `tmp/artifacts/` доступны как `test-results`.
+Бейджик CI отражает именно эти проверки.
+
+`hexlet-check.yml` управляется Хекслетом и оставлен без изменений.
+Его функциональные тесты активируются при отправке проекта на проверку.
+Результат приёмки нужно смотреть на странице проекта Хекслета.
 
 ### Сбор ошибок Sentry / Bugsink
 

@@ -1,5 +1,6 @@
 import cleanProfanity from '../lib/profanity/clean-profanity.js'
 import { requestJson } from './http-client.js'
+import apiRoutes from './routes.js'
 
 async function getCollection(path, options) {
   const data = await requestJson(path, options)
@@ -12,7 +13,7 @@ async function getCollection(path, options) {
 }
 
 async function createMessage({ token, body, channelId, username }) {
-  const message = await requestJson('/messages', {
+  const message = await requestJson(apiRoutes.messages(), {
     method: 'POST',
     token,
     body: { body: cleanProfanity(body), channelId, username },
@@ -45,7 +46,7 @@ function validateChannel(channel) {
 }
 
 async function createChannel({ token, name }) {
-  return validateChannel(await requestJson('/channels', {
+  return validateChannel(await requestJson(apiRoutes.channels(), {
     method: 'POST',
     token,
     body: { name: cleanProfanity(name) },
@@ -54,7 +55,7 @@ async function createChannel({ token, name }) {
 }
 
 async function renameChannel({ token, channelId, name }) {
-  return validateChannel(await requestJson(`/channels/${encodeURIComponent(channelId)}`, {
+  return validateChannel(await requestJson(apiRoutes.channel(channelId), {
     method: 'PATCH',
     token,
     body: { name: cleanProfanity(name) },
@@ -67,7 +68,7 @@ async function removeChannel({ token, channel }) {
     throw new Error('Default channels cannot be removed')
   }
 
-  const removed = await requestJson(`/channels/${encodeURIComponent(channel.id)}`, {
+  const removed = await requestJson(apiRoutes.channel(channel.id), {
     method: 'DELETE',
     token,
     signal: AbortSignal.timeout(15_000),
@@ -79,8 +80,8 @@ async function removeChannel({ token, channel }) {
 }
 
 const chatApi = {
-  getChannels: ({ token, signal }) => getCollection('/channels', { token, signal }),
-  getMessages: ({ token, signal }) => getCollection('/messages', { token, signal }),
+  getChannels: ({ token, signal }) => getCollection(apiRoutes.channels(), { token, signal }),
+  getMessages: ({ token, signal }) => getCollection(apiRoutes.messages(), { token, signal }),
   createMessage,
   createChannel,
   renameChannel,

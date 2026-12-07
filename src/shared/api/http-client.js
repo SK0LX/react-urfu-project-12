@@ -6,8 +6,8 @@ export class HttpError extends Error {
   }
 }
 
-export async function requestJson(path, { method = 'GET', token, body, signal } = {}) {
-  const response = await fetch(`/api/v1${path}`, {
+export async function requestJson(url, { method = 'GET', token, body, signal } = {}) {
+  const response = await fetch(url, {
     method,
     headers: {
       ...(token ? { Authorization: `Bearer ${token}` } : {}),

@@ -1,0 +1,39 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: actions/setup-node@v7.2.0
+        with:
+          node-version-file: .node-version
+          cache: npm
+      - name: Install dependencies
+        run: make install
+      - name: Lint
+        run: make lint
+      - name: Unit and component tests
+        run: npm test -- --sequence.shuffle --sequence.seed=81012
+      - name: Build
+        run: make build
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+      - name: Browser tests
+        run: make test-browser
+      - name: Upload failure artifacts
+        if: failure()
+        uses: actions/upload-artifact@v7.0.2
+        with:
+          name: test-results
+          path: tmp/artifacts/
+          if-no-files-found: ignore
+          retention-days: 7
