@@ -68,6 +68,7 @@ export default function LoginPage() {
               {...form.getInputProps('username')}
             />
             <PasswordInput
+              withAsterisk={false}
               label={t('auth.password')}
               visibilityToggleButtonProps={{ 'aria-label': t('auth.togglePasswordVisibility') }}
               name="password"

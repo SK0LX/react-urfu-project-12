@@ -21,12 +21,14 @@ export default function ChannelList({ channels, currentChannelId, onSelect, onMa
                 flex={1}
                 miw={0}
                 justify="flex-start"
+                leftSection="#"
+                aria-label={t('channels.displayName', { name: channel.name })}
                 title={t('channels.displayName', { name: channel.name })}
                 variant={channel.id === currentChannelId ? 'filled' : 'subtle'}
                 aria-current={channel.id === currentChannelId ? 'true' : undefined}
                 onClick={() => onSelect(channel.id)}
               >
-                <Text component="span" id={`${listId}-${channel.id}`} truncate>{t('channels.displayName', { name: channel.name })}</Text>
+                <Text component="span" id={`${listId}-${channel.id}`} truncate>{channel.name}</Text>
               </Button>
               {channel.removable && (
                 <Menu position="bottom-end" shadow="md" withinPortal>

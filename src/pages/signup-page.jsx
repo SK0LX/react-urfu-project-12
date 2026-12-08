@@ -56,6 +56,7 @@ export default function SignupPage() {
               {...form.getInputProps('username')}
             />
             <PasswordInput
+              withAsterisk={false}
               label={t('auth.password')}
               visibilityToggleButtonProps={{ 'aria-label': t('auth.togglePasswordVisibility') }}
               name="password"
@@ -65,6 +66,7 @@ export default function SignupPage() {
               {...form.getInputProps('password')}
             />
             <PasswordInput
+              withAsterisk={false}
               label={t('auth.confirmPassword')}
               visibilityToggleButtonProps={{ 'aria-label': t('auth.togglePasswordVisibility') }}
               name="confirmPassword"

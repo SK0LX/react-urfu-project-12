@@ -95,7 +95,7 @@ describe('channel management interface', () => {
   }
 
   async function openManagement(action) {
-    fireEvent.click(screen.getByRole('button', { name: 'Управление каналом', description: '# project' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Управление каналом', description: 'project' }))
     fireEvent.click(await screen.findByRole('menuitem', { name: action }))
   }
 
@@ -137,9 +137,9 @@ describe('channel management interface', () => {
   it('shows management menus only for removable channels', () => {
     renderChat()
 
-    expect(screen.queryByRole('button', { name: 'Управление каналом', description: '# general' })).toBeNull()
-    expect(screen.queryByRole('button', { name: 'Управление каналом', description: '# random' })).toBeNull()
-    expect(screen.getByRole('button', { name: 'Управление каналом', description: '# project' })).toBeTruthy()
+    expect(screen.queryByRole('button', { name: 'Управление каналом', description: 'general' })).toBeNull()
+    expect(screen.queryByRole('button', { name: 'Управление каналом', description: 'random' })).toBeNull()
+    expect(screen.getByRole('button', { name: 'Управление каналом', description: 'project' })).toBeTruthy()
   })
 
   it('renames the selected channel through the menu without changing the selection', async () => {
@@ -308,7 +308,7 @@ describe('channel management interface', () => {
   it('does not send a rename request when the filtered name stays the same', async () => {
     client.setQueryData(channelsKey, [general, random, { ...project, name: '****' }])
     renderChat()
-    fireEvent.click(screen.getByRole('button', { name: 'Управление каналом', description: '# ****', exact: true }))
+    fireEvent.click(screen.getByRole('button', { name: 'Управление каналом', description: '****', exact: true }))
     fireEvent.click(await screen.findByRole('menuitem', { name: 'Переименовать' }))
     const input = await screen.findByRole('textbox', { name: 'Имя канала' })
     fireEvent.change(input, { target: { value: 'Fuck' } })

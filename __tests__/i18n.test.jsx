@@ -106,7 +106,7 @@ describe('Russian i18n configuration', () => {
       </I18nextProvider>,
     )
     expect(screen.getByRole('button', { name: '# ' + name })).toBeTruthy()
-    expect(screen.getByRole('button', { name: 'Управление каналом', description: '# ' + name })).toBeTruthy()
+    expect(screen.getByRole('button', { name: 'Управление каналом', description: name })).toBeTruthy()
     expect(container.querySelector('img')).toBeNull()
   })
 })

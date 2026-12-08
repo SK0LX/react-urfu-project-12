@@ -45,9 +45,10 @@ afterEach(() => {
 
 async function login() {
   await page.getByRole('textbox', { name: 'Ваш ник', exact: true }).fill('admin')
-  await page.getByLabelText('Пароль', { exact: false }).fill('admin')
+  await page.getByLabelText(/^Пароль$/).fill('admin')
   await page.getByRole('button', { name: 'Войти', exact: true }).click()
   await screen.findByRole('heading', { name: '# general' })
+  await expect.element(page.getByText('# general')).toBeVisible()
 }
 
 describe('real browser contract', () => {
@@ -55,8 +56,10 @@ describe('real browser contract', () => {
     render(await init(socket()))
     expect(await screen.findByRole('heading', { name: 'Войти' })).toBeTruthy()
     expect(screen.getByRole('link', { name: 'Hexlet Chat' }).getAttribute('href')).toBe('/')
+    expect(screen.getByLabelText(/^Пароль$/).required).toBe(true)
     await page.getByRole('link', { name: 'Регистрация', exact: true }).click()
     expect(screen.getByLabelText(/^Подтвердите пароль/)).toBeTruthy()
+    expect(screen.getByLabelText(/^Пароль$/).required).toBe(true)
     await page.getByRole('button', { name: 'Зарегистрироваться', exact: true }).click()
     expect(await screen.findAllByText('Обязательное поле')).toHaveLength(3)
   })
@@ -100,7 +103,7 @@ describe('real browser contract', () => {
     const first = render(await init(socket()))
     await screen.findByRole('heading', { name: 'Войти' })
     await page.getByRole('textbox', { name: 'Ваш ник', exact: true }).fill('admin')
-    await page.getByLabelText('Пароль', { exact: false }).fill('admin')
+    await page.getByLabelText(/^Пароль$/).fill('admin')
     await page.getByRole('button', { name: 'Войти', exact: true }).click()
     await waitFor(() => expect(fetchMock.mock.calls.filter(([path]) => String(path).endsWith('/login'))).toHaveLength(1))
     first.unmount()
